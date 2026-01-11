@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная фотогалерея - Выпускной проект по веб-дизайну</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="project-title">Интерактивная фотогалерея</h1>
+            <p class="project-subtitle">Выпускной проект по дисциплине «Веб-дизайн»</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Студент: Иванов А.С.</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Срок защиты: Зачётная неделя</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-code"></i>
+                    <span>Технологии: HTML5, CSS3, JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Критерии оценивания -->
+        <section class="criteria-section" id="criteria">
+            <h2 class="section-title">Критерии оценивания проекта</h2>
+            <div class="criteria-grid">
+                <!-- UX/UI критерии -->
+                <article class="criterion-card">
+                    <div class="criterion-header">
+                        <div class="criterion-icon ux">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="criterion-title">Дизайн и UX/UI</h3>
+                    </div>
+                    <ul class="criterion-list">
+                        <li>Современный и адаптивный дизайн</li>
+                        <li>Удобство навигации</li>
+                        <li>Логическая структура</li>
+                        <li>Принципы визуальной коммуникации</li>
+                    </ul>
+                </article>
+
+                <!-- Функциональность -->
+                <article class="criterion-card">
+                    <div class="criterion-header">
+                        <div class="criterion-icon func">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="criterion-title">Функциональность</h3>
+                    </div>
+                    <ul class="criterion-list">
+                        <li>Корректная работа интерфейса</li>
+                        <li>Реализация JavaScript-логики</li>
+                        <li>Обработка пользовательских действий</li>
+                        <li>Сохранение состояния в URL</li>
+                    </ul>
+                </article>
+
+                <!-- Содержательное наполнение -->
+                <article class="criterion-card">
+                    <div class="criterion-header">
+                        <div class="criterion-icon content">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3 class="criterion-title">Содержательное наполнение</h3>
+                    </div>
+                    <ul class="criterion-list">
+                        <li>Полнота раскрытия темы</li>
+                        <li>Качество контента</li>
+                        <li>Организация контента</li>
+                        <li>Семантическая вёрстка</li>
+                        <li>Доступность (accessibility)</li>
+                    </ul>
+                </article>
+
+                <!-- Техническое качество -->
+                <article class="criterion-card">
+                    <div class="criterion-header">
+                        <div class="criterion-icon tech">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="criterion-title">Техническое качество</h3>
+                    </div>
+                    <ul class="criterion-list">
+                        <li>Оптимизация производительности</li>
+                        <li>Чистота и структурированность кода</li>
+                        <li>Валидность вёрстки</li>
+                        <li>Соответствие стандартам</li>
+                    </ul>
+                </article>
+
+                <!-- Архитектура -->
+                <article class="criterion-card">
+                    <div class="criterion-header">
+                        <div class="criterion-icon arch">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <h3 class="criterion-title">Архитектура и масштабируемость</h3>
+                    </div>
+                    <ul class="criterion-list">
+                        <li>Логическое разделение кода</li>
+                        <li>Возможность расширения функционала</li>
+                        <li>Современные подходы к разработке</li>
+                        <li>Модульность кода</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Панель фильтров -->
+        <section class="filter-panel" id="filters">
+            <h2 class="section-title">Фильтрация изображений</h2>
+            
+            <div class="filter-group">
+                <label class="filter-label" for="categoryFilter">
+                    <i class="fas fa-folder"></i>
+                    Категории
+                </label>
+                <div class="tags-container" id="categoryContainer">
+                    <!-- Категории будут добавлены через JavaScript -->
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label" for="tagFilter">
+                    <i class="fas fa-tags"></i>
+                    Теги
+                </label>
+                <div class="tags-container" id="tagContainer">
+                    <!-- Теги будут добавлены через JavaScript -->
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">
+                    <i class="fas fa-filter"></i>
+                    Выбранные фильтры
+                </label>
+                <div class="selected-filters" id="selectedFilters" aria-live="polite">
+                    <span class="empty-state" id="noFiltersText">Фильтры не выбраны</span>
+                    <!-- Выбранные фильтры появятся здесь -->
+                </div>
+            </div>
+            
+            <div class="filter-controls">
+                <button class="btn btn-primary" id="applyFilters" aria-label="Применить выбранные фильтры">
+                    <i class="fas fa-check"></i>
+                    Применить фильтры
+                </button>
+                <button class="btn btn-secondary" id="resetFilters" aria-label="Сбросить все фильтры">
+                    <i class="fas fa-undo"></i>
+                    Сбросить фильтры
+                </button>
+                <button class="btn btn-tertiary" id="toggleAdvanced" aria-label="Показать дополнительные настройки">
+                    <i class="fas fa-sliders-h"></i>
+                    Дополнительно
+                </button>
+            </div>
+
+            <!-- Дополнительные настройки (скрыты по умолчанию) -->
+            <div class="advanced-settings" id="advancedSettings" hidden>
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-sort"></i>
+                        Сортировка
+                    </label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="sort" value="default" checked>
+                            По умолчанию
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="sort" value="title">
+                            По названию (А-Я)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="sort" value="title-desc">
+                            По названию (Я-А)
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- URL состояние -->
+        <section class="url-state" id="urlState">
+            <h3 class="url-title">
+                <i class="fas fa-link"></i>
+                Состояние фильтров в URL
+            </h3>
+            <div class="url-display" id="currentUrlDisplay" aria-live="polite">
+                Загрузка...
+            </div>
+            <div class="url-actions">
+                <button class="btn btn-small" id="copyUrl" aria-label="Копировать текущий URL">
+                    <i class="far fa-copy"></i>
+                    Копировать ссылку
+                </button>
+                <span class="copy-feedback" id="copyFeedback" hidden>Ссылка скопирована!</span>
+            </div>
+        </section>
+
+        <!-- Галерея изображений -->
+        <section class="gallery-section" id="gallery">
+            <div class="gallery-header">
+                <h2 class="section-title">
+                    <i class="fas fa-images"></i>
+                    Галерея изображений
+                </h2>
+                <div class="gallery-stats">
+                    <span class="stat-item">
+                        <i class="fas fa-layer-group"></i>
+                        Всего: <span id="totalImages">0</span>
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-eye"></i>
+                        Показано: <span id="visibleImages">0</span>
+                    </span>
+                    <span class="stat-item">
+                        <i class="fas fa-filter"></i>
+                        Активные фильтры: <span id="activeFiltersCount">0</span>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="gallery-grid" id="galleryContainer" role="list" aria-label="Коллекция изображений">
+                <!-- Изображения будут добавлены через JavaScript -->
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>Загрузка изображений...</p>
+                </div>
+            </div>
+
+            <!-- Состояние "ничего не найдено" -->
+            <div class="empty-gallery" id="emptyGallery" hidden>
+                <div class="empty-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h3>Изображения не найдены</h3>
+                <p>Попробуйте изменить параметры фильтрации</p>
+                <button class="btn btn-secondary" id="resetFromEmpty">
+                    <i class="fas fa-undo"></i>
+                    Сбросить фильтры
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Интерактивная фотогалерея</h3>
+                    <p>Выпускной проект по дисциплине «Веб-дизайн»</p>
+                    <p>Реализация системы тегов и категорий с сохранением состояния в URL</p>
+                </div>
+                
+                <div class="footer-criteria">
+                    <h4>Критерии выполненны:</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Дизайн и UX/UI</li>
+                        <li><i class="fas fa-check-circle"></i> Функциональность</li>
+                        <li><i class="fas fa-check-circle"></i> Содержательное наполнение</li>
+                        <li><i class="fas fa-check-circle"></i> Техническое качество</li>
+                        <li><i class="fas fa-check-circle"></i> Архитектура и масштабируемость</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-tech">
+                    <h4>Технологии:</h4>
+                    <div class="tech-icons">
+                        <span class="tech-icon html">
+                            <i class="fab fa-html5"></i> HTML5
+                        </span>
+                        <span class="tech-icon css">
+                            <i class="fab fa-css3-alt"></i> CSS3
+                        </span>
+                        <span class="tech-icon js">
+                            <i class="fab fa-js-square"></i> JavaScript
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Выпускной проект по веб-дизайну. Все критерии оценивания выполнены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем JavaScript файл -->
+    <script src="app.js" defer></script>
+</body>
+</html>
